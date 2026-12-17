@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { isStoredAvatarPath, ownsAvatarPath, staleAvatarPaths } from "./avatar-storage";
 
 type CFUserInfo = {
   handle: string;
@@ -146,7 +147,12 @@ export const updateMyProfile = createServerFn({ method: "POST" })
     if (data.codeforces_handle !== undefined) patch.codeforces_handle = data.codeforces_handle;
     if (data.target_rating !== undefined) patch.target_rating = data.target_rating;
     if (data.onboarded !== undefined) patch.onboarded = data.onboarded;
-    if (data.avatar_url !== undefined) patch.avatar_url = data.avatar_url;
+    if (data.avatar_url !== undefined) {
+      if (isStoredAvatarPath(data.avatar_url) && !ownsAvatarPath(context.userId, data.avatar_url)) {
+        throw new Error("That photo can't be used as your avatar.");
+      }
+      patch.avatar_url = data.avatar_url;
+    }
     if (data.public_badges !== undefined) patch.public_badges = data.public_badges;
     if (!Object.keys(patch).length) return { ok: true };
     const { error } = await context.supabase
@@ -155,6 +161,23 @@ export const updateMyProfile = createServerFn({ method: "POST" })
       .update(patch as any)
       .eq("id", context.userId);
     if (error) throw new Error(error.message);
+
+    // Removing or replacing the avatar deletes the old files, so links issued
+    // earlier stop working straight away instead of lasting until they expire.
+    if (data.avatar_url !== undefined) {
+      const bucket = context.supabase.storage.from("avatars");
+      const { data: files, error: listError } = await bucket.list(context.userId, { limit: 1000 });
+      if (listError) throw new Error("Your avatar was updated, but the old photo could not be deleted. Please try again.");
+      const stale = staleAvatarPaths(
+        context.userId,
+        (files ?? []).map((f) => f.name),
+        data.avatar_url,
+      );
+      if (stale.length) {
+        const { error: removeError } = await bucket.remove(stale);
+        if (removeError) throw new Error("Your avatar was updated, but the old photo could not be deleted. Please try again.");
+      }
+    }
     return { ok: true };
   });
 
