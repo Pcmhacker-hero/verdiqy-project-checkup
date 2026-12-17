@@ -21,18 +21,19 @@ export type Database = {
           error_message: string | null
           event_type: string
           id: string
-          meta: Json
+          meta: NonNullable<Json>
           page_url: string | null
           severity: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           bug_report_id?: string | null
           created_at?: string
           error_message?: string | null
           event_type: string
           id?: string
-          meta?: Json
+          meta?: NonNullable<Json>
           page_url?: string | null
           severity?: string | null
           user_id?: string | null
@@ -43,7 +44,7 @@ export type Database = {
           error_message?: string | null
           event_type?: string
           id?: string
-          meta?: Json
+          meta?: NonNullable<Json>
           page_url?: string | null
           severity?: string | null
           user_id?: string | null
@@ -60,7 +61,7 @@ export type Database = {
       }
       bug_reports: {
         Row: {
-          browser: Json
+          browser: NonNullable<Json>
           created_at: string
           description: string
           id: string
@@ -71,8 +72,9 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          browser?: Json
+          browser?: NonNullable<Json>
           created_at?: string
           description: string
           id?: string
@@ -84,7 +86,7 @@ export type Database = {
           user_id: string
         }
         Update: {
-          browser?: Json
+          browser?: NonNullable<Json>
           created_at?: string
           description?: string
           id?: string
@@ -111,6 +113,7 @@ export type Database = {
           tags: string[]
           url: string
         }
+        ComputedFields: never
         Insert: {
           contest_id?: number | null
           created_at?: string
@@ -159,11 +162,12 @@ export type Database = {
           min_rating: number
           name: string
           problem_count: number
-          progress: Json
+          progress: NonNullable<Json>
           tags: string[]
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string | null
           contest?: string | null
@@ -175,7 +179,7 @@ export type Database = {
           min_rating: number
           name: string
           problem_count?: number
-          progress?: Json
+          progress?: NonNullable<Json>
           tags?: string[]
           updated_at?: string
           user_id: string
@@ -191,7 +195,7 @@ export type Database = {
           min_rating?: number
           name?: string
           problem_count?: number
-          progress?: Json
+          progress?: NonNullable<Json>
           tags?: string[]
           updated_at?: string
           user_id?: string
@@ -213,6 +217,7 @@ export type Database = {
           user_id: string
           xp_earned: number
         }
+        ComputedFields: never
         Insert: {
           ai_summary?: string | null
           coach_note?: string | null
@@ -247,15 +252,16 @@ export type Database = {
         Row: {
           created_at: string
           id: string
-          messages: Json
+          messages: NonNullable<Json>
           title: string
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
-          messages?: Json
+          messages?: NonNullable<Json>
           title?: string
           updated_at?: string
           user_id: string
@@ -263,7 +269,7 @@ export type Database = {
         Update: {
           created_at?: string
           id?: string
-          messages?: Json
+          messages?: NonNullable<Json>
           title?: string
           updated_at?: string
           user_id?: string
@@ -281,6 +287,7 @@ export type Database = {
           tags: string[]
           url: string
         }
+        ComputedFields: never
         Insert: {
           cf_contest_id: number
           cf_index: string
@@ -329,6 +336,7 @@ export type Database = {
           timezone: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           cf_city?: string | null
@@ -399,6 +407,7 @@ export type Database = {
           user_id: string
           xp_reward: number
         }
+        ComputedFields: never
         Insert: {
           ai_feedback?: string | null
           created_at?: string
@@ -463,6 +472,7 @@ export type Database = {
           user_id: string
           verdict: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           cf_contest_id?: number | null
@@ -506,6 +516,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           confidence?: number
           id?: string
@@ -531,6 +542,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
