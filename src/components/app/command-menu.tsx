@@ -53,7 +53,7 @@ export function CommandMenu({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="dark overflow-hidden border-white/10 bg-neutral-950 p-0 text-neutral-100 shadow-2xl sm:max-w-xl">
+      <DialogContent className="dark overflow-hidden border-border/70 bg-background/75 p-0 text-foreground shadow-2xl backdrop-blur-2xl supports-[backdrop-filter]:bg-background/65 sm:max-w-xl">
         <DialogTitle className="sr-only">Command menu</DialogTitle>
         <Command>
           <CommandInput placeholder="Ask Verdiqy or jump to…" />
